@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HRA | Official Championship Management</title>
+<style>
+:root{--navy:#101a2c;--navy2:#172640;--blue:#1768d2;--cyan:#43b9d5;--bg:#eef2f7;--line:#dce3ed;--ink:#172235;--muted:#718096;--white:#fff;--red:#c83b45;--gold:#c99a31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Noto Sans JP",sans-serif}
+header{background:linear-gradient(110deg,#0d1729,#1a3153);color:white;padding:18px 24px;border-bottom:3px solid var(--cyan)}
+.brand{display:flex;align-items:center;gap:13px;max-width:1440px;margin:auto}.logo{width:48px;height:48px;border:2px solid #61c7e2;display:grid;place-items:center;font-weight:900;font-style:italic;font-size:19px;transform:skew(-8deg);letter-spacing:-2px}.brand small{display:block;color:#9fb4ce;letter-spacing:.18em;font-size:10px}.brand h1{font-size:20px;margin:2px 0 0;letter-spacing:.06em}
+.header-right{margin-left:auto;text-align:right;color:#c7d4e4;font-size:11px}.header-right b{color:#fff;display:block;font-size:13px}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 87px)}
+aside{background:var(--navy);padding:18px 12px;color:#d7e1ee}.nav-label{font-size:10px;letter-spacing:.16em;color:#8298b6;padding:10px 11px 7px}.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#cbd6e5;text-align:left;padding:11px;border-radius:7px;margin:2px 0;font:inherit;font-size:13px;cursor:pointer}.nav:hover,.nav.active{background:#243d61;color:white}.nav.active{box-shadow:inset 3px 0 var(--cyan)}.nav span{width:20px;text-align:center;color:#8fd8e8}
+main{padding:24px;min-width:0}.page{display:none}.page.active{display:block}.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.eyebrow{font-size:10px;color:var(--blue);letter-spacing:.18em;font-weight:800}.page-title h2{font-size:25px;margin:3px 0}.page-title p{color:var(--muted);font-size:12px;margin:4px 0 0}
+.card{background:white;border:1px solid var(--line);border-radius:11px;padding:17px;margin-bottom:15px;box-shadow:0 3px 12px #17264008}.card h3{font-size:15px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:15px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:27px;margin-top:3px}.stat em{font-style:normal;color:var(--blue);font-size:10px}
+label{display:block;font-size:11px;color:#536176;margin-bottom:5px;font-weight:650}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px}textarea{min-height:72px;resize:vertical}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:7px;background:#e6edf6;color:#26384f;padding:9px 13px;font-weight:700;font-size:12px}.btn.primary{background:var(--blue);color:white}.btn.dark{background:var(--navy2);color:white}.btn.red{background:#ffebec;color:#a82b35}.btn.small{padding:6px 9px;font-size:11px}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:580px}th,td{padding:10px 9px;border-bottom:1px solid #e8edf3;text-align:left;white-space:nowrap}th{background:#f5f7fa;color:#64748b;font-size:10px;letter-spacing:.04em}tbody tr:hover{background:#f8fbff}.table-wrap{overflow:auto;border:1px solid #e5eaf1;border-radius:8px}
+.tag{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf2ff;color:#205da8;font-size:10px;font-weight:750}.tag.green{background:#e8f7ef;color:#24744b}.tag.gold{background:#fff4d8;color:#8b6411}.tag.gray{background:#edf0f4;color:#667085}
+.muted{color:var(--muted);font-size:11px}.empty{text-align:center;color:#8995a6;padding:24px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar>*{max-width:250px}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.event-card{border:1px solid var(--line);border-radius:9px;padding:13px}.event-card b{display:block;margin:5px 0}.event-card small{color:var(--muted)}.pill{font-size:10px;color:#a8ddeb;letter-spacing:.12em}.notice{background:#eef6ff;border-left:3px solid var(--blue);padding:10px 12px;color:#345477;font-size:11px;border-radius:5px;margin:10px 0}
+footer{text-align:center;color:#8793a5;font-size:10px;padding:18px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px;gap:5px;position:sticky;top:0;z-index:5}.nav-label{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.nav span{width:auto}main{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+@media(max-width:480px){header{padding:13px}.header-right{display:none}.page-title h2{font-size:21px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:23px}}
+</style>
+
+<style id="hra-mobile-responsive">
+:root { color-scheme: light; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select { touch-action: manipulation; }
+@media (max-width: 760px) {
+  body { font-size: 14px !important; }
+  .container, .app, main, .main-content { width: 100% !important; max-width: none !important; padding-left: 12px !important; padding-right: 12px !important; box-sizing: border-box !important; }
+  header, .header, .topbar { flex-wrap: wrap !important; gap: 10px !important; }
+  nav, .nav, .sidebar { max-width: 100% !important; width: 100% !important; }
+  .grid, .dashboard-grid, .stats-grid, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .card, .panel, .section { min-width: 0 !important; }
+  table { display: block !important; width: 100% !important; overflow-x: auto !important; white-space: nowrap !important; -webkit-overflow-scrolling: touch; }
+  input, select, textarea { max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+  button { min-height: 42px; }
+  .actions, .toolbar, .filters { flex-wrap: wrap !important; }
+}
+@media (max-width: 420px) {
+  .grid, .dashboard-grid, .stats-grid, .cards { grid-template-columns: minmax(0, 1fr) !important; }
+  h1 { font-size: 1.45rem !important; }
+  h2 { font-size: 1.2rem !important; }
+}
+</style>
+
+
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#14243d">
+</head>
+<body>
+<header><div class="brand"><div class="logo">HRA</div><div><small>HELLBORN RACING ASSOCIATION</small><h1>OFFICIAL MANAGEMENT SYSTEM</h1></div><div class="header-right"><b id="headSeason">2026 SEASON</b>HEADQUARTERS CONTROL PANEL</div></div></header>
+<div class="shell">
+<aside>
+<div class="nav-label">MAIN MENU</div>
+<button class="nav active" data-page="dashboard"><span>▦</span>ダッシュボード</button>
+<button class="nav" data-page="championships"><span>◈</span>大会管理</button>
+<button class="nav" data-page="teams"><span>▤</span>チーム管理</button>
+<button class="nav" data-page="drivers"><span>♙</span>ドライバー管理</button>
+<button class="nav" data-page="results"><span>▣</span>レース結果登録</button>
+<button class="nav" data-page="rankings"><span>▥</span>年間ランキング</button>
+<button class="nav" data-page="licenses"><span>◆</span>ライセンス管理</button>
+<div class="nav-label">ADMINISTRATION</div>
+<button class="nav" data-page="settings"><span>⚙</span>システム設定・データ</button>
+</aside>
+<main>
+<section class="page active" id="dashboard">
+<div class="page-title"><div><div class="eyebrow">HEADQUARTERS / OVERVIEW</div><h2>運営ダッシュボード</h2><p>HRA公式大会の登録状況とシーズン進行状況</p></div><span class="tag green">SYSTEM ONLINE</span></div>
+<div class="stats" id="dashStats"></div>
+<div class="split"><div class="card"><h3>大会カテゴリー</h3><div id="dashSeries" class="grid"></div></div><div class="card"><h3>最近のレース結果</h3><div id="recentResults"></div></div></div>
+<div class="card"><h3>運営メモ</h3><p class="muted">大会カテゴリー・チーム・ドライバーを登録し、各ラウンドの結果を入力すると年間ランキングに反映されます。登録データはこのブラウザ内に保存されます。</p></div>
+</section>
+<section class="page" id="championships">
+<div class="page-title"><div><div class="eyebrow">COMPETITION CONTROL</div><h2>大会管理</h2><p>カテゴリーごとのシーズン情報を管理</p></div></div>
+<div class="card"><h3>大会カテゴリーを追加</h3><div class="grid"><div><label>大会名</label><input id="seriesName" placeholder="大会名"></div><div><label>略称</label><input id="seriesCode" placeholder="例：GT3"></div><div><label>予定ラウンド数</label><input id="seriesRounds" type="number" min="1" value="8"></div><div><label>シーズン</label><input id="seriesSeason" value="2026"></div></div><div class="actions"><button class="btn primary" onclick="addSeries()">大会を追加</button><button class="btn" onclick="seedSeries()">HRA標準カテゴリーを登録</button></div></div>
+<div class="card"><h3>登録大会一覧</h3><div class="table-wrap"><table><thead><tr><th>大会名</th><th>略称</th><th>シーズン</th><th>予定R</th><th>登録済R</th><th>操作</th></tr></thead><tbody id="seriesRows"></tbody></table></div></div>
+</section>
+<section class="page" id="teams">
+<div class="page-title"><div><div class="eyebrow">TEAM ADMINISTRATION</div><h2>チーム管理</h2><p>チームの登録・所属カテゴリーの管理</p></div></div>
+<div class="card"><h3>チームを登録</h3><div class="grid"><div><label>チーム名</label><input id="teamName" placeholder="チーム名"></div><div><label>参加カテゴリー</label><select id="teamSeries"></select></div><div><label>チーム代表者</label><input id="teamRep" placeholder="代表者名（任意）"></div></div><div class="actions"><button class="btn primary" onclick="addTeam()">チーム登録</button></div></div>
+<div class="card"><h3>登録チーム一覧</h3><div class="toolbar"><select id="teamFilter" onchange="renderTeams()"></select></div><div class="table-wrap"><table><thead><tr><th>チーム名</th><th>カテゴリー</th><th>代表者</th><th>所属ドライバー</th><th>操作</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
+</section>
+<section class="page" id="drivers">
+<div class="page-title"><div><div class="eyebrow">DRIVER REGISTRY</div><h2>ドライバー管理</h2><p>選手情報・所属チーム・ライセンスランク</p></div></div>
+<div class="card"><h3>ドライバーを登録</h3><div class="grid"><div><label>ドライバー名</label><input id="driverName" placeholder="エントリー名"></div><div><label>参加カテゴリー</label><select id="driverSeries" onchange="refreshTeamSelect()"></select></div><div><label>所属チーム</label><select id="driverTeam"></select></div><div><label>ライセンス</label><select id="driverLicense"><option>S</option><option>A</option><option selected>B</option></select></div><div><label>登録区分</label><select id="driverRole"><option>正規ドライバー</option><option>リザーブドライバー</option></select></div></div><div class="actions"><button class="btn primary" onclick="addDriver()">ドライバー登録</button></div></div>
+<div class="card"><h3>選手一覧</h3><div class="toolbar"><select id="driverFilter" onchange="renderDrivers()"></select><input id="driverSearch" placeholder="名前で検索" oninput="renderDrivers()"></div><div class="table-wrap"><table><thead><tr><th>ドライバー</th><th>カテゴリー</th><th>チーム</th><th>ライセンス</th><th>登録区分</th><th>操作</th></tr></thead><tbody id="driverRows"></tbody></table></div></div>
+</section>
+<section class="page" id="results">
+<div class="page-title"><div><div class="eyebrow">RACE CONTROL / CLASSIFICATION</div><h2>レース結果登録</h2><p>各ラウンドの公式リザルトを入力</p></div></div>
+<div class="card"><h3>レース結果を追加</h3><div class="grid"><div><label>大会カテゴリー</label><select id="resSeries" onchange="refreshResultDrivers()"></select></div><div><label>ラウンド</label><input id="resRound" type="number" min="1" value="1"></div><div><label>サーキット / レース名</label><input id="resRace" placeholder="レース名"></div><div><label>ドライバー</label><select id="resDriver"></select></div><div><label>決勝順位</label><input id="resPosition" type="number" min="1" value="1" onchange="suggestPoints()"></div><div><label>獲得ポイント</label><input id="resPoints" type="number" step="0.5" value="25"></div><div><label>ステータス</label><select id="resStatus"><option>完走</option><option>リタイア</option><option>失格</option></select></div></div><div class="actions"><button class="btn primary" onclick="addResult()">公式結果として登録</button><button class="btn" onclick="suggestPoints()">順位からポイントを計算</button></div><div class="notice">失格はランキングポイントに加算されません。リタイアは入力されたポイントを反映します。必要に応じてポイントを修正してください。</div></div>
+<div class="card"><h3>登録済み公式リザルト</h3><div class="toolbar"><select id="resultFilter" onchange="renderResults()"></select></div><div class="table-wrap"><table><thead><tr><th>大会</th><th>R</th><th>レース</th><th>ドライバー</th><th>順位</th><th>ポイント</th><th>状態</th><th>操作</th></tr></thead><tbody id="resultRows"></tbody></table></div></div>
+</section>
+<section class="page" id="rankings">
+<div class="page-title"><div><div class="eyebrow">CHAMPIONSHIP STANDINGS</div><h2>年間ランキング</h2><p>大会別・ドライバー別・チーム別のポイント集計</p></div><button class="btn" onclick="exportRankCSV()">ランキングCSV出力</button></div>
+<div class="card"><div class="grid"><div><label>大会カテゴリー</label><select id="rankSeries" onchange="renderRankings()"></select></div><div><label>ランキング種別</label><select id="rankMode" onchange="renderRankings()"><option value="driver">ドライバーランキング</option><option value="team">チームランキング</option></select></div></div></div>
+<div class="stats" id="rankStats"></div><div class="card"><h3 id="rankTitle">ドライバーランキング</h3><div class="table-wrap"><table><thead id="rankHead"></thead><tbody id="rankRows"></tbody></table></div></div>
+</section>
+<section class="page" id="licenses">
+<div class="page-title"><div><div class="eyebrow">HRA DRIVER LICENSING</div><h2>ライセンス管理</h2><p>HRAライセンス制度 S / A / B の登録状況</p></div></div>
+<div class="stats" id="licenseStats"></div><div class="card"><h3>ライセンス保有者一覧</h3><div class="toolbar"><select id="licenseFilter" onchange="renderLicenses()"><option value="all">全ランク</option><option>S</option><option>A</option><option>B</option></select></div><div class="table-wrap"><table><thead><tr><th>ドライバー</th><th>ランク</th><th>カテゴリー</th><th>チーム</th><th>操作</th></tr></thead><tbody id="licenseRows"></tbody></table></div></div>
+</section>
+<section class="page" id="settings">
+<div class="page-title"><div><div class="eyebrow">SYSTEM ADMINISTRATION</div><h2>システム設定・データ管理</h2><p>シーズン設定、ポイント規則、バックアップ</p></div></div>
+<div class="card"><h3>システム情報</h3><div class="grid"><div><label>シーズン表示名</label><input id="settingSeason" value="2026 SEASON"></div><div><label>ポイント配点表（順位順・カンマ区切り）</label><input id="settingPoints" value="25,18,15,12,10,8,6,4,2,1"></div></div><div class="actions"><button class="btn primary" onclick="saveSettings()">設定を保存</button></div></div>
+<div class="card"><h3>データのバックアップ・復元</h3><p class="muted">バックアップには大会・チーム・選手・結果・設定が含まれます。別の端末で使う場合はJSONを保存して読み込んでください。</p><div class="actions"><button class="btn primary" onclick="backup()">JSONバックアップを保存</button><label class="btn" style="display:inline-block">バックアップを読み込む<input type="file" accept=".json,application/json" style="display:none" onchange="restore(event)"></label><button class="btn" onclick="exportAllCSV()">全レース結果CSV</button><button class="btn red" onclick="resetData()">全データ初期化</button></div></div>
+<div class="card"><h3>現在の登録件数</h3><div id="dataSummary" class="muted"></div></div>
+</section>
+<footer>HELLBORN RACING ASSOCIATION • OFFICIAL MANAGEMENT SYSTEM • LOCAL DATA STORAGE</footer>
+</main>
+</div>
+<script>
+const defaults=[
+{name:"HRA GT3 CHAMPIONSHIP",code:"GT3",rounds:12,season:"2026"},
+{name:"HRA FORMULA CHAMPIONSHIP",code:"FORMULA",rounds:15,season:"2026"},
+{name:"HRA PROTOTYPE CHAMPIONSHIP",code:"PROTOTYPE",rounds:8,season:"2026"},
+{name:"HRA RALLY CHAMPIONSHIP",code:"RALLY",rounds:5,season:"2026"},
+{name:"HRA GT4 CHALLENGE",code:"GT4",rounds:8,season:"2026"},
+{name:"HRA MOTORSPORT AWARDS",code:"AWARDS",rounds:1,season:"2026"}
+];
+const fresh=()=>({season:"2026 SEASON",points:[25,18,15,12,10,8,6,4,2,1],series:[],teams:[],drivers:[],results:[]});
+let db;try{db=JSON.parse(localStorage.getItem("hraOfficialSystem"))||fresh()}catch{db=fresh()}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{localStorage.setItem("hraOfficialSystem",JSON.stringify(db));renderAll()};
+function seriesName(id){return db.series.find(x=>x.id===id)?.name||"未設定"}
+function seriesOptions(id,all=true){let arr=db.series.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");return (all?'<option value="all">全カテゴリー</option>':"")+arr}
+function setSelect(id,all=true){let el=$(id);if(!el)return;let old=el.value;el.innerHTML=seriesOptions(id,all);if([...el.options].some(o=>o.value===old))el.value=old}
+function seedSeries(){let n=0;defaults.forEach(s=>{if(!db.series.some(x=>x.code===s.code)){db.series.push({...s,id:crypto.randomUUID()});n++}});save();alert(n?`${n}カテゴリーを登録しました`:"標準カテゴリーは登録済みです")}
+function addSeries(){let name=$("seriesName").value.trim(),code=$("seriesCode").value.trim(),rounds=+$("seriesRounds").value,season=$("seriesSeason").value.trim()||"2026";if(!name||!code||rounds<1){alert("大会名・略称・ラウンド数を入力してください");return}db.series.push({id:crypto.randomUUID(),name,code,rounds,season});$("seriesName").value="";$("seriesCode").value="";save()}
+function deleteSeries(id){if(!confirm("この大会と関連するチーム・選手・結果を削除しますか？"))return;let teamIds=db.teams.filter(t=>t.seriesId===id).map(t=>t.id),driverIds=db.drivers.filter(d=>d.seriesId===id).map(d=>d.id);db.series=db.series.filter(s=>s.id!==id);db.teams=db.teams.filter(t=>t.seriesId!==id);db.drivers=db.drivers.filter(d=>d.seriesId!==id);db.results=db.results.filter(r=>r.seriesId!==id&&!driverIds.includes(r.driverId));save()}
+function addTeam(){let name=$("teamName").value.trim(),seriesId=$("teamSeries").value;if(!name||!seriesId){alert("チーム名とカテゴリーを入力してください");return}db.teams.push({id:crypto.randomUUID(),name,seriesId,rep:$("teamRep").value.trim()});$("teamName").value="";$("teamRep").value="";save()}
+function deleteTeam(id){if(!confirm("チームを削除しますか？所属ドライバーのチーム情報は未所属になります。"))return;db.teams=db.teams.filter(t=>t.id!==id);db.drivers.forEach(d=>{if(d.teamId===id)d.teamId=""});save()}
+function addDriver(){let name=$("driverName").value.trim(),seriesId=$("driverSeries").value,teamId=$("driverTeam").value;if(!name||!seriesId){alert("ドライバー名とカテゴリーを入力してください");return}if(db.drivers.some(d=>d.name===name&&d.seriesId===seriesId)){alert("同じカテゴリーに同名のドライバーがいます");return}db.drivers.push({id:crypto.randomUUID(),name,seriesId,teamId,license:$("driverLicense").value,role:$("driverRole").value});$("driverName").value="";save()}
+function deleteDriver(id){if(!confirm("ドライバーと関連するレース結果を削除しますか？"))return;db.drivers=db.drivers.filter(d=>d.id!==id);db.results=db.results.filter(r=>r.driverId!==id);save()}
+function refreshTeamSelect(){let sid=$("driverSeries").value;let teams=db.teams.filter(t=>t.seriesId===sid);$("driverTeam").innerHTML='<option value="">チーム未所属</option>'+teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}
+function refreshResultDrivers(){let sid=$("resSeries").value;$("resDriver").innerHTML=db.drivers.filter(d=>d.seriesId===sid).map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("")}
+function suggestPoints(){let pos=+$("resPosition").value;$("resPoints").value=db.points[pos-1]??0}
+function addResult(){let seriesId=$("resSeries").value,driverId=$("resDriver").value,round=+$("resRound").value,position=+$("resPosition").value,points=+$("resPoints").value;if(!seriesId||!driverId){alert("大会とドライバーを登録してください");return}if(round<1||position<1||!Number.isFinite(points)||points<0){alert("入力内容を確認してください");return}let race=$("resRace").value.trim()||`Round ${round}`;db.results.push({id:crypto.randomUUID(),seriesId,driverId,round,race,position,points,status:$("resStatus").value});save()}
+function deleteResult(id){if(confirm("この公式結果を削除しますか？")){db.results=db.results.filter(r=>r.id!==id);save()}}
+function standings(seriesId,mode){let list=mode==="driver"?db.drivers.filter(d=>d.seriesId===seriesId).map(d=>({...d,points:0,wins:0,starts:0,podiums:0})):db.teams.filter(t=>t.seriesId===seriesId).map(t=>({...t,points:0,wins:0,starts:0,podiums:0}));let key=mode==="driver"?"id":"id";db.results.filter(r=>r.seriesId===seriesId&&r.status!=="失格").forEach(r=>{let d=db.drivers.find(x=>x.id===r.driverId);if(!d)return;let item=list.find(x=>x.id===(mode==="driver"?d.id:d.teamId));if(!item)return;item.points+=Number(r.points)||0;item.starts++;if(r.position===1)item.wins++;if(r.position<=3)item.podiums++});return list.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.podiums-a.podiums||a.name.localeCompare(b.name,"ja"))}
+function renderDashboard(){$("headSeason").textContent=db.season;let rounds=new Set(db.results.map(r=>r.seriesId+":"+r.round)).size;$("dashStats").innerHTML=[["大会カテゴリー",db.series.length],["登録チーム",db.teams.length],["登録ドライバー",db.drivers.length],["公式リザルト",db.results.length]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong><em>HRA DATABASE</em></div>`).join("");$("dashSeries").innerHTML=db.series.length?db.series.map(s=>`<div class="event-card"><span class="tag">${esc(s.code)}</span><b>${esc(s.name)}</b><small>${esc(s.season)} SEASON ・ ${s.rounds} ROUNDS</small></div>`).join(""):'<div class="empty">大会カテゴリーがありません。大会管理から追加してください。</div>';let recent=[...db.results].slice(-6).reverse();$("recentResults").innerHTML=recent.length?recent.map(r=>`<div style="padding:8px 0;border-bottom:1px solid #edf0f4"><b>${esc(db.drivers.find(d=>d.id===r.driverId)?.name||"削除済み選手")}</b><div class="muted">${esc(seriesName(r.seriesId))} / R${r.round} / ${esc(r.race)} ・ ${r.points}pt</div></div>`).join(""):'<div class="empty">まだ結果が登録されていません。</div>'}
+function renderSeries(){$("seriesRows").innerHTML=db.series.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.code)}</td><td>${esc(s.season)}</td><td>${s.rounds}</td><td>${new Set(db.results.filter(r=>r.seriesId===s.id).map(r=>r.round)).size}</td><td><button class="btn red small" onclick="deleteSeries('${s.id}')">削除</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">大会がありません</td></tr>'}
+function renderTeams(){let f=$("teamFilter").value;let arr=db.teams.filter(t=>f==="all"||t.seriesId===f);$("teamRows").innerHTML=arr.map(t=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(seriesName(t.seriesId))}</td><td>${esc(t.rep||"—")}</td><td>${db.drivers.filter(d=>d.teamId===t.id).length}</td><td><button class="btn red small" onclick="deleteTeam('${t.id}')">削除</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">チームがありません</td></tr>'}
+function renderDrivers(){let f=$("driverFilter").value,q=$("driverSearch").value.toLowerCase();let arr=db.drivers.filter(d=>(f==="all"||d.seriesId===f)&&d.name.toLowerCase().includes(q));$("driverRows").innerHTML=arr.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(seriesName(d.seriesId))}</td><td>${esc(db.teams.find(t=>t.id===d.teamId)?.name||"未所属")}</td><td><span class="tag ${d.license==="S"?"gold":""}">${esc(d.license)}</span></td><td>${esc(d.role)}</td><td><button class="btn red small" onclick="deleteDriver('${d.id}')">削除</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">ドライバーがいません</td></tr>'}
+function renderResults(){let f=$("resultFilter").value;let arr=[...db.results].filter(r=>f==="all"||r.seriesId===f).reverse();$("results tbody")?.replaceChildren();$("results #resultRows").innerHTML=arr.map(r=>`<tr><td>${esc(seriesName(r.seriesId))}</td><td>${r.round}</td><td>${esc(r.race)}</td><td>${esc(db.drivers.find(d=>d.id===r.driverId)?.name||"削除済み")}</td><td>${r.position}</td><td><b>${r.points}</b></td><td><span class="tag ${r.status==="完走"?"green":"gray"}">${esc(r.status)}</span></td><td><button class="btn red small" onclick="deleteResult('${r.id}')">削除</button></td></tr>`).join("")||'<tr><td colspan="8" class="empty">結果がありません</td></tr>'}
+function renderRankings(){let sid=$("rankSeries").value,mode=$("rankMode").value,s=db.series.find(x=>x.id===sid);if(!s){$("rankRows").innerHTML='<tr><td class="empty">大会カテゴリーを登録してください</td></tr>';return}let rows=standings(sid,mode),sum=rows.reduce((a,x)=>a+x.points,0),races=new Set(db.results.filter(r=>r.seriesId===sid).map(r=>r.round)).size;$("rankTitle").textContent=s.name+" / "+(mode==="driver"?"ドライバーランキング":"チームランキング");$("rankStats").innerHTML=[["登録R",races],["予定R",s.rounds],["ランキング対象",rows.length],["合計ポイント",sum.toFixed(1).replace(/\\.0$/,"")]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");$("rankHead").innerHTML=mode==="driver"?"<tr><th>順位</th><th>ドライバー</th><th>所属チーム</th><th>優勝</th><th>表彰台</th><th>出走</th><th>ポイント</th></tr>":"<tr><th>順位</th><th>チーム</th><th>優勝数</th><th>表彰台</th><th>ポイント</th></tr>";$("rankRows").innerHTML=rows.map((r,i)=>`<tr><td><b class="rankno">${i+1}</b></td><td><b>${esc(r.name)}</b></td>${mode==="driver"?`<td>${esc(db.teams.find(t=>t.id===r.teamId)?.name||"未所属")}</td><td>${r.wins}</td><td>${r.podiums}</td><td>${r.starts}</td>`:`<td>${r.wins}</td><td>${r.podiums}</td>`}<td><b>${r.points.toFixed(1).replace(/\\.0$/,"")}</b></td></tr>`).join("")||'<tr><td colspan="7" class="empty">選手・チームが登録されていません</td></tr>'}
+function renderLicenses(){let f=$("licenseFilter").value,arr=db.drivers.filter(d=>f==="all"||d.license===f);$("licenseStats").innerHTML=["S","A","B"].map(x=>`<div class="stat"><small>${x} LICENSE</small><strong>${db.drivers.filter(d=>d.license===x).length}</strong></div>`).join("");$("licenseRows").innerHTML=arr.map(d=>`<tr><td>${esc(d.name)}</td><td><span class="tag ${d.license==="S"?"gold":""}">${esc(d.license)}</span></td><td>${esc(seriesName(d.seriesId))}</td><td>${esc(db.teams.find(t=>t.id===d.teamId)?.name||"未所属")}</td><td><select onchange="changeLicense('${d.id}',this.value)"><option ${d.license==="S"?"selected":""}>S</option><option ${d.license==="A"?"selected":""}>A</option><option ${d.license==="B"?"selected":""}>B</option></select></td></tr>`).join("")||'<tr><td colspan="5" class="empty">該当者がいません</td></tr>'}
+function changeLicense(id,v){let d=db.drivers.find(x=>x.id===id);if(d){d.license=v;save()}}
+function renderSettings(){$("settingSeason").value=db.season;$("settingPoints").value=db.points.join(",");$("dataSummary").textContent=`大会 ${db.series.length}件 / チーム ${db.teams.length}件 / ドライバー ${db.drivers.length}件 / レース結果 ${db.results.length}件`}
+function renderAll(){["teamSeries","driverSeries","resSeries","rankSeries"].forEach(id=>setSelect(id,false));["teamFilter","driverFilter","resultFilter"].forEach(id=>setSelect(id,true));refreshTeamSelect();refreshResultDrivers();renderDashboard();renderSeries();renderTeams();renderDrivers();renderResults();renderRankings();renderLicenses();renderSettings()}
+function saveSettings(){let p=$("settingPoints").value.split(",").map(x=>Number(x.trim()));if(!p.length||p.some(x=>!Number.isFinite(x)||x<0)){alert("ポイント配点表を確認してください");return}db.season=$("settingSeason").value.trim()||"2026 SEASON";db.points=p;save();alert("設定を保存しました")}
+function csv(rows,name){let content="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportAllCSV(){csv([["Category","Round","Race","Driver","Team","Position","Points","Status"],...db.results.map(r=>{let d=db.drivers.find(x=>x.id===r.driverId);return[seriesName(r.seriesId),r.round,r.race,d?.name,db.teams.find(t=>t.id===d?.teamId)?.name,r.position,r.points,r.status]})],"HRA_official_results.csv")}
+function exportRankCSV(){let sid=$("rankSeries").value,mode=$("rankMode").value,rows=standings(sid,mode);csv([[ "Rank",mode==="driver"?"Driver":"Team","Team","Wins","Podiums","Starts","Points"],...rows.map((r,i)=>[i+1,r.name,mode==="driver"?db.teams.find(t=>t.id===r.teamId)?.name:"",r.wins,r.podiums,r.starts,r.points])],"HRA_standings.csv")}
+function backup(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.href=u;a.download="HRA_official_backup.json";a.click();URL.revokeObjectURL(u)}
+function restore(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!Array.isArray(x.series)||!Array.isArray(x.drivers)||!Array.isArray(x.teams)||!Array.isArray(x.results))throw Error();db=x;save();alert("バックアップを復元しました")}catch{alert("有効なHRAバックアップではありません")}};rd.readAsText(f)}
+function resetData(){if(confirm("全てのHRAデータを削除します。事前にバックアップを保存してください。よろしいですか？")){db=fresh();save()}}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));renderAll()}));
+renderAll();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
+</script>
+
+</body></html>
